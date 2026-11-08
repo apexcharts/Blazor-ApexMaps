@@ -14,7 +14,7 @@ namespace Blazor_ApexMaps.Interop;
 /// </remarks>
 public class ApexMapsInterop : IAsyncDisposable
 {
-    private const string ModulePath = "./_content/Blazor-ApexMaps/js/blazor-apexmaps.js?ver=0.3.0";
+    private const string ModulePath = "./_content/Blazor-ApexMaps/js/blazor-apexmaps.js?ver=0.4.0";
 
     private readonly IJSRuntime _jsRuntime;
     private IJSObjectReference? _module;

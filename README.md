@@ -33,10 +33,10 @@ configuration: the defaults are meant to be publishable.
 
 **[Live demos](https://apexcharts.github.io/Blazor-ApexMaps/)** - one page per feature.
 
-> **Versioning.** This package tracks the core's version, as `react-apexmaps`, `vue-apexmaps` and
-> `ngx-apexmaps` do, so `0.4.0` here speaks for `apexmaps@0.4.0`. The core is phase 1: the engine,
-> the six series, the registry and everything in the table below are working and tested, and the
-> option surface may still move before 1.0.
+> **Versioning.** `0.4.0` bundles `apexmaps@1.3.0`. Up to `0.3.0` this package matched the core's
+> version; the core is now 1.x with a semver promise, while this wrapper keeps its own 0.x line
+> until its option surface settles. The engine, the six series, the registry and everything in the
+> table below are working and tested. Each release names the apexmaps it bundles.
 
 ## What you get
 
@@ -202,7 +202,7 @@ every series, which is merged in with its keys written exactly as given.
 
 ## Ignite UI theming
 
-From the Blazor-ApexMaps release that bundles apexmaps 1.3.0, maps can follow the Ignite UI theme on
+From Blazor-ApexMaps 0.4.0, which bundles apexmaps 1.3.0, maps can follow the Ignite UI theme on
 the page: the series colours, text, borders, focus ring, tooltip surface, font, the basemap and
 no-data greys, outlines, and light or dark. It is an add-on, it is free, and it needs no licence
 key. Turn it on where you register the services:
