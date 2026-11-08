@@ -200,6 +200,50 @@ never build one from untrusted input.
 Anything this wrapper does not model yet goes through `AdditionalOptions`, on `MapsOptions` and on
 every series, which is merged in with its keys written exactly as given.
 
+## Ignite UI theming
+
+From the Blazor-ApexMaps release that bundles apexmaps 1.3.0, maps can follow the Ignite UI theme on
+the page: the series colours, text, borders, focus ring, tooltip surface, font, the basemap and
+no-data greys, outlines, and light or dark. It is an add-on, it is free, and it needs no licence
+key. Turn it on where you register the services:
+
+```csharp
+builder.Services.AddApexMaps(options =>
+{
+    options.IgniteUI = true;
+});
+```
+
+The component then loads `_content/Blazor-ApexMaps/js/apexmaps.ignite-ui.esm.js` before the first
+map renders. To load it yourself instead, add the script-tag build to `index.html` (or `App.razor`):
+
+```html
+<script src="_content/Blazor-ApexMaps/js/apexmaps.ignite-ui.min.js"></script>
+```
+
+The theme ranks below everything you set:
+
+| Rank | Source |
+| --- | --- |
+| 1 | An option you pass in `MapsOptions` |
+| 2 | An `--apexmaps-*` CSS variable |
+| 3 | An `--apx-*` family token |
+| 4 | `Theme.Palette` |
+| 5 | The Ignite UI theme (`--ig-*`), with the add-on loaded |
+| 6 | The built-in defaults |
+
+With `Theme.Mode` unset, a dark Ignite UI theme turns the map dark; a mode you pass wins.
+`Theme = new ThemeOptions { DesignSystem = false }` turns the layer off for one map, and
+`Tokens = false` turns it off together with the `--apx-*` tokens. Without the add-on the `--ig-*`
+tokens are ignored, with no error.
+
+The map reads the theme when it renders. After a stylesheet swap (an Ignite UI light/dark switch,
+say), call `await _map.UpdateOptionsAsync(new MapsOptions())` to apply it at once.
+
+The font comes from `--ig-font-family`, which is usually a web font, and the Ignite UI theme sheets
+do not load it. Load the font on the page; if it finishes loading after the first render, the same
+`UpdateOptionsAsync` call measures the labels with it.
+
 ## Licensing
 
 Dual licensed on the same terms as the rest of the family: a free **Community License** for

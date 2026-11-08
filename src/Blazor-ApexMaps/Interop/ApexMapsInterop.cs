@@ -38,6 +38,13 @@ public class ApexMapsInterop : IAsyncDisposable
         return await module.InvokeAsync<bool>("setLicense", licenseKey);
     }
 
+    /// <summary>Loads the Ignite UI add-on, at most once. False when the file cannot be loaded.</summary>
+    public async Task<bool> LoadIgniteUIAsync()
+    {
+        var module = await GetModuleAsync();
+        return await module.InvokeAsync<bool>("loadIgniteUI");
+    }
+
     /// <summary>Points the geometry registry at a base URL: a self-hosted copy, or your own CDN.</summary>
     public async Task<bool> SetGeoSourceAsync(string source)
     {

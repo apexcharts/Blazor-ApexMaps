@@ -111,6 +111,26 @@ export function setLicense(licenseKey) {
   }
 }
 
+let igniteUILoad = null;
+
+/**
+ * Load the Ignite UI add-on once. It registers the adapter the Apex products share, so maps read
+ * the page's `--ig-*` tokens from their next render. Resolves to false (and logs) when the file
+ * cannot be loaded, so a missing add-on never blocks a map.
+ */
+export function loadIgniteUI() {
+  if (!igniteUILoad) {
+    igniteUILoad = import("./apexmaps.ignite-ui.esm.js?ver=1.3.0").then(
+      () => true,
+      (error) => {
+        console.error("failed to load the apexmaps Ignite UI add-on:", error);
+        return false;
+      }
+    );
+  }
+  return igniteUILoad;
+}
+
 /**
  * Point the geometry registry somewhere else: a self-hosted copy of `apexmaps-geo`, an
  * air-gapped path, or your own CDN. Packs are fetched from here, one request per pack.

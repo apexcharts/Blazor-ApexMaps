@@ -37,6 +37,11 @@ public class ApexMapsRuntimeService
         if (_initialized) return true;
         _initialized = true;
 
+        if (_configuration.IgniteUI)
+        {
+            await _interop.LoadIgniteUIAsync();
+        }
+
         if (!string.IsNullOrWhiteSpace(_configuration.GeoSource))
         {
             await _interop.SetGeoSourceAsync(_configuration.GeoSource);
@@ -53,6 +58,12 @@ public class ApexMapsRuntimeService
 
     /// <summary>Sets the licence key at runtime. Removes the watermark without a reload.</summary>
     public Task<bool> SetLicenseAsync(string licenseKey) => _interop.SetLicenseAsync(licenseKey);
+
+    /// <summary>
+    /// Loads the Ignite UI add-on now, for an app that decides at runtime. A map rendered earlier
+    /// picks it up on its next options update. Returns false when the file cannot be loaded.
+    /// </summary>
+    public Task<bool> LoadIgniteUIAsync() => _interop.LoadIgniteUIAsync();
 
     /// <summary>Points the geometry registry at a base URL.</summary>
     public Task<bool> SetGeoSourceAsync(string source) => _interop.SetGeoSourceAsync(source);

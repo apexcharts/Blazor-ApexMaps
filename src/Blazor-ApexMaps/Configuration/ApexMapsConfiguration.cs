@@ -26,4 +26,15 @@ public class ApexMapsConfiguration
     /// <c>"/apexmaps-geo/"</c>. Packs are still fetched lazily, one request per pack.
     /// </remarks>
     public string? GeoSource { get; set; }
+
+    /// <summary>
+    /// Load the Ignite UI add-on before the first map renders, so maps follow the Ignite UI theme
+    /// on the page (its <c>--ig-*</c> tokens) as the lowest-ranked layer above the built-in
+    /// defaults. Free, no licence key needed.
+    /// </summary>
+    /// <remarks>
+    /// The add-on ships in this package as <c>_content/Blazor-ApexMaps/js/apexmaps.ignite-ui.esm.js</c>.
+    /// <see cref="Models.ThemeOptions.DesignSystem"/> = false turns it off for one map.
+    /// </remarks>
+    public bool IgniteUI { get; set; }
 }

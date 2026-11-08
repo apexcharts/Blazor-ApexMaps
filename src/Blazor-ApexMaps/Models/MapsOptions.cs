@@ -577,6 +577,22 @@ public class ThemeOptions
 
     /// <summary>Default categorical palette, for series that do not name one.</summary>
     public string? Palette { get; set; }
+
+    /// <summary>
+    /// Set to false to stop the map reading the page's design system (the Ignite UI
+    /// <c>--ig-*</c> tokens, including its light or dark variant). The <c>--apx-*</c> tokens still
+    /// apply. Has an effect only while the Ignite UI add-on is loaded (see
+    /// <see cref="Configuration.ApexMapsConfiguration.IgniteUI"/>). Default true. Requires
+    /// apexmaps 1.3.0 or later.
+    /// </summary>
+    public bool? DesignSystem { get; set; }
+
+    /// <summary>
+    /// Set to false to stop the map reading the <c>--apx-*</c> family tokens and the page's design
+    /// system together. Options you pass and the <c>--apexmaps-*</c> variables still apply.
+    /// Default true.
+    /// </summary>
+    public bool? Tokens { get; set; }
 }
 
 /// <summary>Zoom, pan, globe rotation, selection and hit assistance.</summary>
