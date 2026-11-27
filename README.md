@@ -248,13 +248,15 @@ do not load it. Load the font on the page; if it finishes loading after the firs
 
 Dual licensed on the same terms as the rest of the family: a free **Community License** for
 individuals, non-profits, educators and organizations under $2M USD in annual revenue, budget or
-funding, and a paid Commercial or OEM license at or above that. One key works across every Apex product, so an ApexCharts or
-ApexGrid customer does not buy a second one for maps. See [LICENSE](LICENSE).
+funding, and a paid Commercial license at or above that. Whatever your size, shipping ApexMaps inside a
+product you distribute, or a hosted product where users build, customize, or configure maps, needs an
+OEM license. One key covers every Apex product your plan includes, so a customer whose plan includes
+the ApexMaps Premium features does not buy a second key for maps. See [LICENSE](LICENSE).
 
-The line is that **a map that answers a question is free, and a map that becomes an application is
-licensed.**
+The line is that **a map that answers a question needs no key, and a map that becomes an application
+uses Premium features that do.** The key is separate from the license itself, which applies to every map.
 
-| Free, always | Licensed |
+| No key needed | Premium (needs a key) |
 | --- | --- |
 | Choropleth, bubble and marker series, and the automatic basemap | Point clustering (`Cluster`) |
 | Every one of the 13 built-in projections, with spec objects | Projections you register yourself |
@@ -278,9 +280,9 @@ builder.Services.AddApexMaps(options =>
 });
 ```
 
-Keys are per product, not per page: `AddApexMaps` and `AddApexCharts` set different copies of the
-licence manager, because each library bundles its own. An app with a chart and a map configures
-both, with the same key. Get a key at [apexcharts.com/pricing](https://apexcharts.com/pricing).
+One key covers every Apex product your plan includes. Current releases share the license on the page,
+so configuring it once is enough. Configuring it in both `AddApexMaps` and `AddApexCharts` is
+harmless, and is still needed for older releases that predate the shared license. Get a key at [apexcharts.com/pricing](https://apexcharts.com/pricing).
 
 **The software licence does not cover the geographic data**, which is published by third parties
 under its own terms: Natural Earth and US Census TIGER/Line are public domain, Eurostat GISCO NUTS
