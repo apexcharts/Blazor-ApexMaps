@@ -248,8 +248,8 @@ do not load it. Load the font on the page; if it finishes loading after the firs
 
 Dual licensed on the same terms as the rest of the family: a free **Community License** for
 individuals, non-profits, educators and organizations under $1M USD in annual revenue, budget or
-funding (from February 1, 2027; $2M until then, for every version), and a paid Commercial license
-at or above that. Whatever your size, shipping ApexMaps inside a
+funding (from February 1, 2027, for every version; $2M USD until January 31, 2027), and a paid
+Commercial license at or above that. Whatever your size, shipping ApexMaps inside a
 product you distribute, or a hosted product where users build, customize, or configure maps, needs an
 OEM license, unless it is a free open-source project that qualifies under the Open-Source Projects
 section of the [LICENSE](LICENSE); anyone using the project in their own app or product still follows
