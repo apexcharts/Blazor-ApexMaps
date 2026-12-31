@@ -3,7 +3,7 @@
 // Self-contained: imports the vendored apexmaps ESM build directly, so the host app needs no
 // script tag and no CDN reference for the core library. The core injects its own stylesheet, so
 // there is no CSS link to add either.
-import ApexMaps from "./apexmaps.esm.js?ver=1.3.0";
+import ApexMaps from "./apexmaps.esm.js?ver=1.6.0";
 
 // map instances and their event-listener cleanups, keyed by element id
 const instances = {};
@@ -120,7 +120,7 @@ let igniteUILoad = null;
  */
 export function loadIgniteUI() {
   if (!igniteUILoad) {
-    igniteUILoad = import("./apexmaps.ignite-ui.esm.js?ver=1.3.0").then(
+    igniteUILoad = import("./apexmaps.ignite-ui.esm.js?ver=1.6.0").then(
       () => true,
       (error) => {
         console.error("failed to load the apexmaps Ignite UI add-on:", error);
