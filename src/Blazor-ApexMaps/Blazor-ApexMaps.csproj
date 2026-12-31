@@ -29,12 +29,23 @@
     <!--
       Up to 0.3.0 this matched the core's version. The core went 1.0 with a semver promise while
       this wrapper's option surface is still filling in, so the wrapper keeps its own 0.x line and
-      each release says which apexmaps it bundles (0.4.0 bundles 1.3.0).
+      each release says which apexmaps it bundles (0.5.0 bundles 1.6.0).
     -->
-    <Version>0.4.0</Version>
-    <AssemblyVersion>0.4.0.0</AssemblyVersion>
-    <FileVersion>0.4.0.0</FileVersion>
+    <Version>0.5.0</Version>
+    <AssemblyVersion>0.5.0.0</AssemblyVersion>
+    <FileVersion>0.5.0.0</FileVersion>
     <PackageReleaseNotes>
+      0.5.0 Bundles apexmaps 1.6.0. A production page that renders a map with no license key now
+      logs one console line, about 2 seconds after the first render; nothing on the page changes.
+      From the next major version, keyless production pages show a small badge. Any key set as
+      ApexMapsConfiguration.LicenseKey removes both, including a free Community key from
+      https://apexcharts.com/community-key/. The Community License threshold is 1M USD in annual
+      revenue, operating budget, funding or equivalent financial resources from February 1, 2027,
+      for every version (2M USD until January 31, 2027); LICENSE.md carries the new terms.
+      Behaviour changes from the core: signed data with no palette gets a diverging ramp anchored
+      at zero, data labels with no colour set take theirs from the fill under them, and a map only
+      blocks the touch gestures it uses, so a phone reader can scroll past it.
+
       0.4.0 Bundles apexmaps 1.3.0. Adds the hexbin series (HexbinSeries, HexbinDatum), which bins
       points into a hexagonal lattice sized in screen pixels and colours each cell by count, sum,
       mean, min or max. Adds GeoOptions.Layout, which draws a region set as a hex tile map instead

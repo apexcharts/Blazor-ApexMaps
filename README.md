@@ -33,7 +33,7 @@ configuration: the defaults are meant to be publishable.
 
 **[Live demos](https://apexcharts.github.io/Blazor-ApexMaps/)** - one page per feature.
 
-> **Versioning.** `0.4.0` bundles `apexmaps@1.3.0`. Up to `0.3.0` this package matched the core's
+> **Versioning.** `0.5.0` bundles `apexmaps@1.6.0`. Up to `0.3.0` this package matched the core's
 > version; the core is now 1.x with a semver promise, while this wrapper keeps its own 0.x line
 > until its option surface settles. The engine, the six series, the registry and everything in the
 > table below are working and tested. Each release names the apexmaps it bundles.
