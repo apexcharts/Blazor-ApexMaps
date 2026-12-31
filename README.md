@@ -287,6 +287,15 @@ One key covers every Apex product your plan includes. Current releases share the
 so configuring it once is enough. Configuring it in both `AddApexMaps` and `AddApexCharts` is
 harmless, and is still needed for older releases that predate the shared license. Get a key at [apexcharts.com/pricing](https://apexcharts.com/pricing).
 
+### Community key
+
+From 0.5.0 (apexmaps 1.6.0), a production page that renders a map with no license key logs one
+console line, about 2 seconds after the first render. Nothing on the page changes, and development
+hosts such as `localhost` stay quiet. From the next major version, keyless production pages show a
+small ApexCharts badge. Any license key removes both, including a free Community key (valid for one
+year) from [apexcharts.com/community-key](https://apexcharts.com/community-key/). Set it as
+`options.LicenseKey` in `AddApexMaps`, which applies it before the first map is created.
+
 **The software licence does not cover the geographic data**, which is published by third parties
 under its own terms: Natural Earth and US Census TIGER/Line are public domain, Eurostat GISCO NUTS
 is CC BY 4.0 and is credited on screen automatically. `MapMetaAsync(id)` says which is which.

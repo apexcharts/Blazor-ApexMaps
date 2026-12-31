@@ -13,6 +13,9 @@ public class ApexMapsConfiguration
     /// Without a key the licensed features still work, in full, with a watermark on the map, so
     /// they can be evaluated in your own app with your own data. A map that uses none of them
     /// renders clean either way. Get a key at https://apexcharts.com/pricing.
+    /// A keyless production page logs one console line, and from the next major version shows a
+    /// small badge; any key removes both, including a free Community key from
+    /// https://apexcharts.com/community-key/. The key is applied before the first map is created.
     /// </remarks>
     public string? LicenseKey { get; set; }
 
